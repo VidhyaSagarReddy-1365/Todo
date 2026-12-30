@@ -44,4 +44,13 @@ public class AuthController {
                 .header(HttpHeaders.SET_COOKIE, result.cookie().toString())
                 .body(result.body());
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse> logout() {
+        var clearedCookie = authService.logout();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
+                .body(new ApiResponse("Logout successful"));
+    }
 }
