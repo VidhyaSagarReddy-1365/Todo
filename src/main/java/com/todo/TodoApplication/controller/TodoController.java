@@ -1,6 +1,7 @@
 package com.todo.TodoApplication.controller;
 
 import com.todo.TodoApplication.dto.request.CreateTodoRequest;
+import com.todo.TodoApplication.dto.request.UpdateTodoRequest;
 import com.todo.TodoApplication.dto.response.TodoResponse;
 import com.todo.TodoApplication.security.CustomUserDetails;
 import com.todo.TodoApplication.service.TodoService;
@@ -36,5 +37,14 @@ public class TodoController {
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         return ResponseEntity.ok(todoService.getAllTodos(userDetails));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TodoResponse> updateTodo(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateTodoRequest request,
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        return ResponseEntity.ok(todoService.updateTodo(id, request, userDetails));
     }
 }
