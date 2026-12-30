@@ -12,6 +12,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class TodoService {
 
@@ -44,6 +46,14 @@ public class TodoService {
 
         Todo saved = todoRepository.save(todo);
         return TodoResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TodoResponse> getAllTodos(CustomUserDetails userDetails) {
+        return todoRepository.findAllByUserIdOrderByCreatedAtDesc(userDetails.getId())
+                .stream()
+                .map(TodoResponse::from)
+                .toList();
     }
 
     private User getAuthenticatedUser(CustomUserDetails userDetails) {
