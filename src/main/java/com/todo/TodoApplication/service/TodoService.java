@@ -2,6 +2,7 @@ package com.todo.TodoApplication.service;
 
 import com.todo.TodoApplication.dto.request.CreateTodoRequest;
 import com.todo.TodoApplication.dto.request.UpdateTodoRequest;
+import com.todo.TodoApplication.dto.request.UpdateTodoStatusRequest;
 import com.todo.TodoApplication.dto.response.TodoResponse;
 import com.todo.TodoApplication.entity.Todo;
 import com.todo.TodoApplication.entity.User;
@@ -77,6 +78,19 @@ public class TodoService {
     public void deleteTodo(Long id, CustomUserDetails userDetails) {
         Todo todo = getOwnedTodo(id, userDetails);
         todoRepository.delete(todo);
+    }
+
+    @Transactional
+    public TodoResponse updateTodoStatus(
+            Long id,
+            UpdateTodoStatusRequest request,
+            CustomUserDetails userDetails) {
+
+        Todo todo = getOwnedTodo(id, userDetails);
+        todo.setStatus(request.status());
+
+        Todo updated = todoRepository.save(todo);
+        return TodoResponse.from(updated);
     }
 
     private Todo getOwnedTodo(Long todoId, CustomUserDetails userDetails) {
