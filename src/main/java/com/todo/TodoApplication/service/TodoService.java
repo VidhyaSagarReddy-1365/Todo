@@ -73,6 +73,12 @@ public class TodoService {
         return TodoResponse.from(updated);
     }
 
+    @Transactional
+    public void deleteTodo(Long id, CustomUserDetails userDetails) {
+        Todo todo = getOwnedTodo(id, userDetails);
+        todoRepository.delete(todo);
+    }
+
     private Todo getOwnedTodo(Long todoId, CustomUserDetails userDetails) {
         Todo todo = todoRepository.findById(todoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Todo not found"));

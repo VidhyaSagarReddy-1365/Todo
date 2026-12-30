@@ -47,4 +47,13 @@ public class TodoController {
 
         return ResponseEntity.ok(todoService.updateTodo(id, request, userDetails));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTodo(
+            @PathVariable Long id,
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        todoService.deleteTodo(id, userDetails);
+        return ResponseEntity.noContent().build();
+    }
 }
