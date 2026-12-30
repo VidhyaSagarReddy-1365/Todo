@@ -73,8 +73,8 @@ class AuthLoginIntegrationTest {
         Cookie jwtCookie = result.getResponse().getCookie("access_token");
         assertThat(jwtCookie).isNotNull();
 
-        // Using the cookie passes authentication (returns 404 for unmapped /api/todos, not 401)
-        mockMvc.perform(get("/api/todos").cookie(jwtCookie))
+        // Using the cookie passes authentication (returns 404 for unknown route, not 401)
+        mockMvc.perform(get("/api/unknown").cookie(jwtCookie))
                 .andExpect(status().isNotFound());
     }
 
